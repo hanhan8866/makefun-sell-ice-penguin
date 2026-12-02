@@ -1,9 +1,21 @@
-"""Entry program for make.fun: writes the one-line entry to /output/entry.txt.
-Deterministic, stdlib only, no network, no clock, no files outside the repo.\n"""
-import os
+"""Write the one-line entry for this make.fun Mini to /output/entry.txt.
 
-LINE = "This isn't ice, it's the glacier's first-class seat: colder than your ex, clearer than your conscience, delivered by penguins who tried it once and refused to go back to snow."
+Stdlib only. No network, no clock, no reads outside this file.
+"""
 
-os.makedirs("/output", exist_ok=True)
-with open("/output/entry.txt", "w", encoding="utf-8") as f:
-    f.write(LINE)
+from pathlib import Path
+
+# The entry is exactly one line; the judge reads it as written.
+ENTRY = "I know, you already own ice. But this ice is different: hand-chipped, glacier-fresh, and it never melts in your igloo. Buy two, get the third free, and I will throw in a snowball. No refunds."
+
+OUT = Path("/output/entry.txt")
+
+
+def main() -> None:
+    """Write ENTRY to OUT, creating the output directory if needed."""
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    OUT.write_text(ENTRY, encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()
